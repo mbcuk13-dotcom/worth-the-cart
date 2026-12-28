@@ -21,9 +21,17 @@ def search(query, key, since):
     with urllib.request.urlopen(url, timeout=30) as r:
         return json.load(r)["items"]
 
+def wanted(title):
+    """Single-product reviews in English: no top-10 lists, no other alphabets."""
+    letters = [c for c in title if c.isalpha()]
+    english = letters and sum(c.isascii() for c in letters) / len(letters) > 0.9
+    roundup = re.search(r"(?i)\b(top|best)\s+\d+|\b\d+\s+(\w+\s+)?(gadgets|devices|appliances)\b", title)
+    return bool(english) and not roundup and "review" in title.lower()
+
 def product_guess(title):
     """Rough product name from a video title, used for the Amazon search link."""
-    t = re.split(r"[|:(\[!?]| - | – ", title)[0]
+    parts = re.split(r"[|:(\[!?]| - | – ", title)
+    t = next((x for x in parts if re.search(r"(?i)\breview", x) and len(x.split()) > 1), parts[0])
     t = re.sub(r"(?i)\b(review(ed)?|unboxing|honest|full|test(ed)?|i tried|worth it)\b", "", t)
     return " ".join(t.split()) or title
 
@@ -43,7 +51,7 @@ def build(old, key, today, fetch=search):
             title, channel = html.unescape(s["title"]), html.unescape(s["channelTitle"])
             if count == PER_CATEGORY or vid in seen or channel in BLOCKED_CHANNELS:
                 continue
-            if "review" not in title.lower():
+            if not wanted(title):
                 continue
             new.append({"youtube": vid, "title": title, "creator": channel, "category": category,
                         "product": product_guess(title), "added": today.isoformat()})
