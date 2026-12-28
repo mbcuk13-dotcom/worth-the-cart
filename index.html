@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Worth the Cart? Product reviews worth watching</title>
+<meta name="description" content="Video reviews from real reviewers, with our own notes on who each product suits.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#17103a;--paper:#fff8ec;--pink:#ff3d7f;--yellow:#ffd23f;--teal:#12c9b5;--violet:#5b2be0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.05rem/1.6 'DM Sans',system-ui,sans-serif}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.1;margin:0 0 .5rem}
+a{color:var(--violet)}
+.wrap{max-width:1100px;margin:auto;padding:0 20px}
+header{background:var(--violet);color:#fff;padding:20px 0 56px;border-bottom:8px solid var(--ink)}
+nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:44px}
+nav a{color:#fff;text-decoration:none;font-weight:600;margin-right:16px}
+.logo{font:800 1.4rem 'Bricolage Grotesque',system-ui,sans-serif}
+h1{font-size:clamp(2.4rem,7vw,4.6rem);max-width:14ch}
+h1 span{color:var(--yellow)}
+.disclosure{background:var(--yellow);color:var(--ink);padding:12px 20px;font-weight:600;text-align:center;border-bottom:4px solid var(--ink)}
+#filters{display:flex;flex-wrap:wrap;gap:10px;margin:36px 0 24px}
+button,.buy{font:600 1rem 'DM Sans',system-ui,sans-serif;border:3px solid var(--ink);border-radius:99px;padding:8px 18px;cursor:pointer;background:#fff;color:var(--ink)}
+button[aria-pressed=true]{background:var(--teal)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px}
+article{background:#fff;border:3px solid var(--ink);border-radius:18px;box-shadow:8px 8px 0 var(--ink);overflow:hidden;display:flex;flex-direction:column}
+.video{aspect-ratio:16/9;background:var(--pink);display:grid;place-items:center;text-align:center;padding:12px}
+.video iframe{width:100%;height:100%;border:0}
+.video.on{padding:0}
+.body{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.body p,.body ul{margin:0}
+.tag{align-self:flex-start;background:var(--teal);border-radius:99px;padding:2px 12px;font-size:.85rem;font-weight:600}
+.buy{display:block;text-align:center;text-decoration:none;background:var(--yellow);margin-top:auto}
+.buy[aria-disabled=true]{background:#eee;cursor:default}
+section.info{margin-top:64px}
+footer{background:var(--ink);color:#fff;margin-top:64px;padding:32px 0}
+.shop{display:flex;gap:12px;align-items:center;margin-top:auto}
+.thumb{width:72px;height:72px;flex:none;object-fit:cover;border:3px solid var(--ink);border-radius:12px;display:grid;place-items:center;font-size:2rem;background:var(--paper)}
+.shop .buy{flex:1;margin:0}
+.video{position:relative;overflow:hidden}
+.video img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.video button{position:relative}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <nav><div class="logo">Worth the Cart?</div><div><a href="#reviews">Our picks</a><a href="#latest">Latest videos</a><a href="#about">About</a><a href="#privacy">Privacy</a></div></nav>
+  <h1>Watch first. <span>Buy smarter.</span></h1>
+  <p>Video reviews of home appliances and fun gadgets, with new videos added daily.</p>
+</div></header>
+<div class="disclosure">As an Amazon Associate I earn from qualifying purchases. Links marked “paid link” may earn us a commission.</div>
+
+<main class="wrap">
+  <div id="filters"></div>
+  <p>Our notes are research-based. We have not tested these products.</p>
+  <div id="reviews" class="grid"></div>
+
+  <section class="info" id="latest">
+    <h2>Latest videos</h2>
+    <p>Picked up automatically from YouTube. We have not checked or endorsed these yet, and Amazon buttons run a search that may not match the exact product.</p>
+    <div id="feed" class="grid" style="margin-top:24px"><p>New videos will appear here soon.</p></div>
+  </section>
+
+  <section class="info" id="about">
+    <h2>How we choose</h2>
+    <p>Our picks are chosen from product information and online reviews. We have not tested these products ourselves. Amazon buttons run a search, so check the model before you buy. The videos belong to their creators, who are credited on each card. We are not affiliated with them unless we say so.</p>
+  </section>
+  <section class="info" id="privacy">
+    <h2>Privacy</h2>
+    <p>Video thumbnails load from YouTube when you visit. The player loads when you press play, and YouTube may then collect data and set cookies. Following an Amazon link takes you to Amazon, which uses cookies to record referrals. Fonts are loaded from Google Fonts. [Add your contact email.]</p>
+  </section>
+</main>
+<footer><div class="wrap">© <span id="year"></span> Worth the Cart? · As an Amazon Associate I earn from qualifying purchases.</div></footer>
+
+<script>
+// ===== EDIT THIS PART =====
+const ASSOCIATE_TAG = "";            // your Amazon tag, e.g. "yourname-21"
+const REVIEWS = [
+ {
+  "category": "Home appliances",
+  "title": "Ninja Double Stack XL air fryer",
+  "youtube": "yqVe9pMpmW8",
+  "product": "Ninja Double Stack XL air fryer",
+  "take": "Aimed at households that want two foods cooked at once without a wide machine taking up the worktop.",
+  "pros": [
+   "Two stacked drawers, 9.5L in total",
+   "Narrower than side-by-side designs"
+  ],
+  "cons": [
+   "Tall, so check the space under your cupboards",
+   "Bigger than a one or two person household may need"
+  ]
+ },
+ {
+  "category": "Home appliances",
+  "title": "Shark Stratos cordless vacuum",
+  "youtube": "ZzUpcb-eXKU",
+  "product": "Shark Stratos cordless vacuum",
+  "take": "Worth a look for pet owners and anyone who wants one vacuum for floors and stairs. The video covers a US model, so check the UK model's features.",
+  "pros": [
+   "No cable to trail around",
+   "Anti hair-wrap design"
+  ],
+  "cons": [
+   "Battery life limits long cleans",
+   "Filters need regular cleaning"
+  ]
+ },
+ {
+  "category": "Home appliances",
+  "title": "De'Longhi Magnifica Evo coffee machine",
+  "youtube": "IIesV2AE9sk",
+  "product": "De'Longhi Magnifica Evo coffee machine",
+  "take": "For people who want fresh-bean coffee at the push of a button. Keen espresso hobbyists may prefer a manual machine.",
+  "pros": [
+   "Grinds beans for each cup",
+   "One-touch drinks"
+  ],
+  "cons": [
+   "Needs regular cleaning and descaling",
+   "Takes up worktop space"
+  ]
+ },
+ {
+  "category": "Home appliances",
+  "title": "Meaco Arete One dehumidifier",
+  "youtube": "RS58PVPaOIQ",
+  "product": "Meaco Arete One dehumidifier",
+  "take": "Suits damp or condensation-prone homes and indoor clothes drying. Pick the capacity to match your space.",
+  "pros": [
+   "Has a laundry mode",
+   "Lets you set a target humidity"
+  ],
+  "cons": [
+   "Tank needs emptying unless you fit a hose",
+   "Uses electricity whenever it runs"
+  ]
+ },
+ {
+  "category": "Home appliances",
+  "title": "Ninja Creami ice cream maker",
+  "youtube": "zXrbk9sq8oo",
+  "product": "Ninja Creami ice cream maker",
+  "take": "Good for people who like making their own frozen desserts and can plan ahead.",
+  "pros": [
+   "Lets you choose your own ingredients",
+   "Handles sorbet as well as ice cream"
+  ],
+  "cons": [
+   "Bases must be frozen beforehand",
+   "Noisy in use"
+  ]
+ },
+ {
+  "category": "Fun gadgets",
+  "title": "Anker Nebula Capsule 3 projector",
+  "youtube": "HPLh8USO2T0",
+  "product": "Anker Nebula Capsule 3 projector",
+  "take": "A small projector for bedrooms, trips and dark-room film nights. It will not replace a TV in a bright room.",
+  "pros": [
+   "About the size of a drinks can",
+   "Built-in battery and Google TV"
+  ],
+  "cons": [
+   "Dim at about 200 ANSI lumens",
+   "Small built-in speaker"
+  ]
+ },
+ {
+  "category": "Fun gadgets",
+  "title": "Amazon Echo Show 8",
+  "youtube": "bT-ZSJWfUuo",
+  "product": "Amazon Echo Show 8",
+  "take": "A sensible fit if you already use Alexa and want a screen in the kitchen.",
+  "pros": [
+   "Touchscreen for recipes, timers and calls",
+   "Can control smart home devices"
+  ],
+  "cons": [
+   "Has a camera and microphones, so think about privacy",
+   "Screen may show promotional content"
+  ]
+ },
+ {
+  "category": "Fun gadgets",
+  "title": "Lumie Bodyclock Shine 300",
+  "youtube": "KfQVf1XMgGs",
+  "product": "Lumie Bodyclock Shine 300",
+  "take": "For people who dislike waking to a sudden alarm, especially on dark mornings.",
+  "pros": [
+   "Gradual sunrise and sunset light",
+   "Choice of wake-up sounds"
+  ],
+  "cons": [
+   "Costs more than a basic alarm clock",
+   "A sound backup may be needed for heavy sleepers"
+  ]
+ },
+ {
+  "category": "Fun gadgets",
+  "title": "Govee TV Backlight 3 Lite",
+  "youtube": "Ou0w1ij0REI",
+  "product": "Govee TV Backlight 3 Lite",
+  "take": "An easy upgrade for film and gaming fans who want lighting that follows the picture.",
+  "pros": [
+   "Colours react to what is on screen",
+   "Stick-on installation"
+  ],
+  "cons": [
+   "A camera sits on the TV",
+   "Colour matching is not exact"
+  ]
+ },
+ {
+  "category": "Fun gadgets",
+  "title": "Instax Mini Link 3 photo printer",
+  "youtube": "TCEBEeh9V0M",
+  "product": "Instax Mini Link 3 photo printer",
+  "take": "A fun gift for parties, scrapbooks and sharing prints from a phone.",
+  "pros": [
+   "Small and portable",
+   "Prints straight from your phone"
+  ],
+  "cons": [
+   "Each print uses paid-for film",
+   "Prints are small"
+  ]
+ }
+];
+// ===== END OF EDITABLE PART =====
+
+function el(tag, text, cls){const e=document.createElement(tag); if(text)e.textContent=text; if(cls)e.className=cls; return e;}
+function card(r){
+  const a=el("article"), v=el("div","","video"), b=el("div","","body");
+  if(r.youtube){
+    const p=el("button","▶ Play review"); p.setAttribute("aria-label","Play video review of "+r.title);
+    p.onclick=()=>{const f=el("iframe"); f.title="Review of "+r.title; f.referrerPolicy="strict-origin-when-cross-origin";
+      f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen=true;
+      f.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(r.youtube)+"?autoplay=1"; v.classList.add("on"); v.replaceChildren(f);};
+    const img=el("img"); img.alt=""; img.loading="lazy"; img.src="https://i.ytimg.com/vi/"+encodeURIComponent(r.youtube)+"/hqdefault.jpg"; img.onerror=()=>img.remove();
+    v.classList.add("on"); v.append(img,p);
+  } else v.append(el("strong","Your YouTube video goes here"));
+  b.append(el("span",r.category,"tag"), el("h3",r.title), el("small",r.creator?"Video by "+r.creator:"Video credit: see the channel name in the player"));
+  if(r.take) b.append(el("p",r.take));
+  const list=el("ul"); (r.pros||[]).forEach(x=>list.append(el("li","👍 "+x))); (r.cons||[]).forEach(x=>list.append(el("li","👎 "+x))); list.style.cssText="list-style:none;padding:0"; b.append(list);
+  if(r.product){ // Amazon panel: your own photo if set, otherwise an icon
+    const row=el("div","","shop"); let pic;
+    if(r.image){pic=el("img"); pic.src=r.image; pic.alt=r.title;} else pic=el("span",r.category==="Fun gadgets"?"🎮":"🏠");
+    pic.classList.add("thumb");
+    const s=el("a",ASSOCIATE_TAG?"Check price on Amazon (paid link)":"Check price on Amazon","buy");
+    s.href="https://www.amazon.co.uk/s?k="+encodeURIComponent(r.product)+(ASSOCIATE_TAG?"&tag="+encodeURIComponent(ASSOCIATE_TAG):"");
+    s.target="_blank"; s.rel="sponsored nofollow noopener";
+    row.append(pic,s); b.append(row); a.append(v,b); return a;
+  }
+  const live=r.asin && ASSOCIATE_TAG;
+  const link=el("a", live?"View on Amazon (paid link)":"Amazon link coming soon","buy");
+  if(live){link.href="https://www.amazon.co.uk/dp/"+encodeURIComponent(r.asin)+"?tag="+encodeURIComponent(ASSOCIATE_TAG); link.target="_blank"; link.rel="sponsored nofollow noopener";}
+  else link.setAttribute("aria-disabled","true");
+  b.append(link); a.append(v,b); return a;
+}
+const grid=document.getElementById("reviews"), bar=document.getElementById("filters");
+function show(cat){
+  grid.replaceChildren(...REVIEWS.filter(r=>cat==="All"||r.category===cat).map(card));
+  [...bar.children].forEach(x=>x.setAttribute("aria-pressed",x.textContent===cat));
+}
+["All",...new Set(REVIEWS.map(r=>r.category))].forEach(c=>{const x=el("button",c); x.onclick=()=>show(c); bar.append(x);});
+show("All");
+fetch("latest.json",{cache:"no-cache"}).then(r=>r.json()).then(list=>{
+  if(list.length) document.getElementById("feed").replaceChildren(...list.slice(0,24).map(card));
+}).catch(()=>{});
+document.getElementById("year").textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
