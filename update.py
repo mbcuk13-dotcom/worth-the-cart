@@ -25,8 +25,9 @@ def wanted(title):
     """Single-product reviews in English: no top-10 lists, no other alphabets."""
     letters = [c for c in title if c.isalpha()]
     english = letters and sum(c.isascii() for c in letters) / len(letters) > 0.9
-    roundup = re.search(r"(?i)\b(top|best)\s+\d+|\b\d+\s+(\w+\s+)?(gadgets|devices|appliances)\b", title)
-    return bool(english) and not roundup and "review" in title.lower()
+    roundup = re.search(r"(?i)\b(top|best)\s+\d+|\b\d+\s+(\w+\s+){0,3}(gadgets|devices|appliances)\b", title)
+    off_topic = re.search(r"(?i)\b(tamil|hindi|telugu|urdu|toys?|kids|dolls?|asmr)\b", title)
+    return bool(english) and not off_topic and not roundup and "review" in title.lower()
 
 def product_guess(title):
     """Rough product name from a video title, used for the Amazon search link."""
