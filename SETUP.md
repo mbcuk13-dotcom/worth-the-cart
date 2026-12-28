@@ -5,7 +5,7 @@
    `.github/workflows/daily.yml` path. (That folder is hidden on some computers; if it does not upload,
    use "Add file > Create new file", type that path and paste the contents.)
 3. **Add the key.** Repository Settings > Secrets and variables > Actions > New repository secret.
-   Name it `YOUTUBE_API_KEY`. Never put the key in a file.
+   Name it `YOUTUBEAPI`. Never put the key in a file.
 4. **Test it.** Actions tab > Daily videos > Run workflow. `latest.json` should fill with videos.
 5. **Go live.** Connect the repository to a static host such as Cloudflare Pages or Netlify and add your
    domain. It republishes whenever the daily job saves new videos.
